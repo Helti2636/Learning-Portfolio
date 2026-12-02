@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Robin Held – Learning Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Two A4 pages for application portals that only accept PDFs. Same look as the web portfolio. */
+:root{
+  --bg:#f5f1e8; --surface:#fcfaf5; --ink:#1f1c17; --muted:#6b6458; --line:#ddd5c5;
+  --gold:#86611a; --gold-fill:#c19a4f; --sand:#e8dcc4; --sand-tile:#f3ebdb;
+  --turin:#66783a; --turin-soft:#e9ecd6; --graz:#a4533e; --graz-soft:#f4e2da; --fh:#3e6475; --fh-soft:#dee8eb;
+  --display:"Bricolage Grotesque","Avenir Next",sans-serif; --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",Menlo,monospace;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:9.5pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:12mm 14mm 10mm;display:flex;flex-direction:column;gap:4.5mm;overflow:hidden;page-break-after:always;position:relative}
+.page:last-child{page-break-after:auto}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:8pt;letter-spacing:.03em;color:var(--muted)}
+
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm}
+.head h1{font-size:27pt;font-weight:700;letter-spacing:-.01em}
+.head .eyebrow{font-family:var(--mono);font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2mm}
+.head p.lead{color:var(--muted);max-width:105mm;margin-top:2mm}
+
+.map{border-radius:4mm;overflow:hidden;border:1px solid var(--line);height:52mm;flex:none;background:#ece6d8}
+.map img{width:100%;height:100%;object-fit:cover;display:block}
+
+.cta{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center;background:var(--ink);color:var(--bg);border-radius:4mm;padding:5mm 6mm;flex:none}
+.cta .k{font-family:var(--mono);font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:#d4b06a}
+.cta h2{font-size:17pt;font-weight:700;margin:1.5mm 0 2mm}
+.cta .url{font-family:var(--mono);font-size:11pt;color:#d4b06a;text-decoration:underline;text-underline-offset:2px}
+.cta ul{margin:3mm 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:1.5mm 5mm;font-size:9pt;color:#cfc6b4}
+.cta li::before{content:"→ ";color:#d4b06a}
+.qr{background:#fcfaf5;border-radius:3mm;padding:2.2mm;width:30mm;height:30mm}
+.qr img,.qr canvas{width:100%!important;height:100%!important;display:block}
+.qr-cap{font-family:var(--mono);font-size:7pt;color:#cfc6b4;text-align:center;margin-top:1.5mm}
+
+.hl{background:var(--sand);border-radius:4mm;padding:5mm 6mm;display:grid;grid-template-columns:1.15fr 1fr;gap:5mm;flex:none}
+.hl .badge{display:inline-block;font-family:var(--mono);font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:.6mm 3mm}
+.hl-top{display:flex;align-items:center;gap:3mm;margin-bottom:2mm}
+.hl h2{font-size:15pt;font-weight:700;margin:1.2mm 0 2.5mm}
+.fact{background:var(--sand-tile);border-left:1.1mm solid var(--gold-fill);border-radius:0 2mm 2mm 0;padding:1.6mm 2.8mm;margin-bottom:1.6mm}
+.fact b{display:block;font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:.5mm}
+.fact span{font-size:8.8pt;line-height:1.35;display:block}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:3mm;align-content:start}
+.shots img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2mm;display:block;border:1px solid #cbb994}
+.shots .wide{grid-column:1/-1}
+.cap{font-size:8pt;color:var(--muted);margin-top:1mm}
+
+.ic{width:11mm;height:11mm;flex:none}
+.ic.sm{width:10mm;height:10mm}
+
+.st{border-radius:4mm;padding:4.5mm 6mm;display:grid;grid-template-columns:1fr 56mm;gap:5mm;flex:1;align-content:center;border-top:1.4mm solid var(--acc);background:var(--acc-soft)}
+.st.turin{--acc:var(--turin);--acc-soft:var(--turin-soft)}
+.st.graz{--acc:var(--graz);--acc-soft:var(--graz-soft)}
+.st.fh{--acc:var(--fh);--acc-soft:var(--fh-soft)}
+.st .top{display:flex;align-items:center;gap:3mm;margin-bottom:2mm}
+.st .mono{color:var(--acc)}
+.st h3{font-size:12.5pt;font-weight:700;margin-top:.6mm}
+.st .fact{background:var(--surface);border-left-color:var(--acc)}
+.st .fact b{color:var(--acc)}
+.st .media img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2mm;display:block;border:1px solid var(--line)}
+.st .more{font-size:8.5pt;color:var(--acc);margin-top:1.5mm;font-weight:500}
+.chart{width:100%;background:var(--surface);border-radius:2mm;border:1px solid var(--line)}
+
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:auto}
+.strip div{background:var(--surface);border:1px solid var(--line);border-radius:3mm;padding:3mm;display:flex;gap:2.5mm;align-items:center}
+.strip .ic{width:9mm;height:9mm}
+.strip b{display:block;font-family:var(--display);font-size:10pt}
+.strip span{display:block;font-size:8pt;color:var(--muted);line-height:1.3}
+.strip-k{font-family:var(--mono);font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:-2mm}
+.foot{margin-top:auto;display:flex;justify-content:space-between;gap:6mm;border-top:1px solid var(--line);padding-top:3mm;font-size:8pt;color:var(--muted)}
+.foot a{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<section class="page">
+  <header class="head">
+    <div>
+      <p class="eyebrow">Learning portfolio</p>
+      <h1>Robin Held</h1>
+      <p class="lead">My work in learning and development: four places, four learning products, from my master's thesis to online workshops I built myself.</p>
+    </div>
+  </header>
+
+  <div class="map"><img src="map.jpg" alt="Map with the four stations Friedrichshafen, Graz, Turin and New York"></div>
+
+  <a class="cta" href="https://helti2636.github.io/Learning-Portfolio/">
+    <div>
+      <p class="k">Interactive version</p>
+      <h2>Explore the full portfolio online</h2>
+      <p class="url">helti2636.github.io/Learning-Portfolio</p>
+      <ul>
+        <li>Self-playing tour of the workshop tools</li>
+        <li>Try the demo yourself</li>
+        <li>E-learning videos</li>
+        <li>Full master's thesis</li>
+      </ul>
+    </div>
+    <div>
+      <div class="qr" id="qr"></div>
+      <p class="qr-cap">Scan or click</p>
+    </div>
+  </a>
+
+  <section class="hl">
+    <div>
+      <div class="hl-top"><svg class="ic" data-icon="new-york" data-acc="#86611a" data-soft="#f3ebdb"></svg><span class="badge">Highlight</span></div>
+      <p class="mono">New York · UN Secretariat, Department of Operational Support · Jul–Sep 2026</p>
+      <h2>Self-built online workshops and tools</h2>
+      <div class="fact"><b>Task</b><span>Turn an existing in-person workshop into an online version and improve other digital learning tools.</span></div>
+      <div class="fact"><b>What I did</b><span>Programmed an online workshop with multiplayer functions, discussion rounds, a metaphorical backpack exercise and an individual learning persona.</span></div>
+      <div class="fact"><b>Result</b><span>In use since September 2026. When UN teams ask the department for a learning product, the workshop is used to clarify what they need.</span></div>
+    </div>
+    <div class="shots">
+      <div class="wide"><img src="../assets/new-york/backpacks.webp" alt=""><p class="cap">Everyone's learning backpack</p></div>
+      <div><img src="../assets/new-york/card.webp" alt=""><p class="cap">The shared learner persona</p></div>
+      <div><img src="../assets/new-york/prioritise.webp" alt=""><p class="cap">Prioritising learning formats</p></div>
+    </div>
+  </section>
+
+  <p class="strip-k" style="margin-top:auto">Four stations · four learning products</p>
+  <div class="strip" style="margin-top:0">
+    <div><svg class="ic" data-icon="friedrichshafen"></svg><p><b>Friedrichshafen</b><span>2023–25 · Master's thesis</span></p></div>
+    <div><svg class="ic" data-icon="graz"></svg><p><b>Graz</b><span>2025 · Two e-learnings</span></p></div>
+    <div><svg class="ic" data-icon="turin"></svg><p><b>Turin</b><span>2025 · Playbook and book shelf</span></p></div>
+    <div><svg class="ic" data-icon="new-york"></svg><p><b>New York</b><span>2026 · Online workshop tools</span></p></div>
+  </div>
+</section>
+
+<!-- Page 2 -->
+<section class="page">
+  <article class="st turin">
+    <div>
+      <div class="top"><svg class="ic sm" data-icon="turin"></svg><div><p class="mono">Turin · UNSSC · Sep–Dec 2025</p><h3>JPO playbook and digital book shelf</h3></div></div>
+      <div class="fact"><b>Task</b><span>Two learning products drawn from 20 years of JPO Orientation trainings: a playbook of tips for each year's JPO cohort and a digital book shelf for all UNSSC staff.</span></div>
+      <div class="fact"><b>What I did</b><span>Planned, wrote and designed both independently, from start to finish.</span></div>
+      <div class="fact"><b>Result</b><span>Shared with two cohorts so far, more than 200 young professionals. The book shelf is an internal service of the team.</span></div>
+    </div>
+    <div class="media"><img src="../assets/turin/playbook-cover.webp" alt=""><p class="more">Online: playbook pages and the book shelf</p></div>
+  </article>
+
+  <article class="st graz">
+    <div>
+      <div class="top"><svg class="ic sm" data-icon="graz"></svg><div><p class="mono">Graz · City of Graz · Feb–May 2025</p><h3>Two e-learnings: salary system and time management</h3></div></div>
+      <div class="fact"><b>Task</b><span>Replace parts of the old onboarding process with e-learnings on typical onboarding topics.</span></div>
+      <div class="fact"><b>What I did</b><span>Concept, storyboard and design together with several teams, built around more than 90 minutes of video I produced myself (Articulate Rise).</span></div>
+      <div class="fact"><b>Result</b><span>In use in the City of Graz since May 2025 and completed by thousands of employees.</span></div>
+    </div>
+    <div class="media"><img src="../assets/graz/promotion.webp" alt=""><p class="more">Online: two video lessons to watch</p></div>
+  </article>
+
+  <article class="st fh">
+    <div>
+      <div class="top"><svg class="ic sm" data-icon="friedrichshafen"></svg><div><p class="mono">Friedrichshafen · Zeppelin University · 2023–25</p><h3>Master's thesis: Explainer videos save public administration</h3></div></div>
+      <div class="fact"><b>Question</b><span>The use and benefit of e-learning in onboarding, researched in the City of Graz administration.</span></div>
+      <div class="fact"><b>Method</b><span>Exploratory interviews with several city administrations, then the two e-learnings above, built, rolled out and evaluated with 70 employees.</span></div>
+      <div class="fact"><b>Result</b><span>Correct answers rose from 68&nbsp;% to 87&nbsp;% and from 46&nbsp;% to 87&nbsp;%.</span></div>
+    </div>
+    <div class="media">
+      <svg class="chart" viewBox="0 0 240 150" role="img" aria-label="Correct answers before and after: working time 68 to 87 percent, salary 46 to 87 percent">
+        <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#6b6458">
+          <line x1="24" x2="232" y1="20" y2="20" stroke="#ddd5c5"/><text x="20" y="23" text-anchor="end">100%</text>
+          <line x1="24" x2="232" y1="70" y2="70" stroke="#ddd5c5"/><text x="20" y="73" text-anchor="end">50%</text>
+          <line x1="24" x2="232" y1="120" y2="120" stroke="#ddd5c5"/><text x="20" y="123" text-anchor="end">0%</text>
+          <text x="80" y="134" text-anchor="middle">Working time</text><text x="180" y="134" text-anchor="middle">Salary</text>
+        </g>
+        <rect x="52" y="52" width="26" height="68" rx="2" fill="#c9d7dc"/><rect x="82" y="33" width="26" height="87" rx="2" fill="#3e6475"/>
+        <rect x="152" y="74" width="26" height="46" rx="2" fill="#c9d7dc"/><rect x="182" y="33" width="26" height="87" rx="2" fill="#3e6475"/>
+        <g font-family="IBM Plex Sans, sans-serif" font-size="9" font-weight="600" fill="#1f1c17" text-anchor="middle">
+          <text x="65" y="48">68%</text><text x="95" y="29">87%</text><text x="165" y="70">46%</text><text x="195" y="29">87%</text>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#6b6458"><rect x="150" y="140" width="7" height="7" fill="#c9d7dc"/><text x="160" y="146.5">Before</text><rect x="192" y="140" width="7" height="7" fill="#3e6475"/><text x="202" y="146.5">After</text></g>
+      </svg>
+      <p class="more">Online: abstract and full thesis (PDF)</p>
+    </div>
+  </article>
+
+  <footer class="foot">
+    <span>Robin Held · robin.held@gmx.net · <a href="https://helti2636.github.io/Learning-Portfolio/">helti2636.github.io/Learning-Portfolio</a></span>
+    <span>Workshop tool content generalised for demonstration.</span>
+  </footer>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+new QRCode(document.getElementById("qr"), { text: "https://helti2636.github.io/Learning-Portfolio/", width: 512, height: 512, colorDark: "#1f1c17", colorLight: "#fcfaf5", correctLevel: QRCode.CorrectLevel.M });
+
+var ICONS = {
+  friedrichshafen: { acc: "#3e6475", soft: "#dee8eb", blob: "M14 34 C 18 22, 40 20, 50 27 C 54 33, 44 40, 30 40 C 20 40, 12 40, 14 34 Z", d: ["M10.5 30.5 C 12 20.5, 39 16.8, 51.5 23.6 C 58.2 27.6, 57.4 34.4, 50.2 37.4 C 39.6 42.3, 14.2 41.2, 10.2 34.1 Z","M12.6 26.8 L 5.2 20.6 L 8.4 30.2","M12.2 35.6 L 5.6 41.4 L 9.2 33.4","M21 22.4 C 22.6 29.6, 22.4 34.6, 20.4 39.6","M34.2 19.6 C 36.2 27.4, 36 34.2, 33.6 41.6","M26.4 40.6 C 27.2 45.2, 35.4 45.4, 36.2 40.4","M45 26 C 47 27.5, 48 29.5, 47.6 31.4"] },
+  graz: { acc: "#a4533e", soft: "#f4e2da", blob: "M24 32 C 32 30, 44 36, 42 42 C 40 48, 26 50, 24 44 C 22 40, 21 34, 24 32 Z", d: ["M12.4 26.4 L 51.6 24.2 L 53 52.2 L 13.2 54 Z","M12.4 26.4 L 10.2 16.4 L 48.8 10.4 L 51.2 20.6","M18.2 15.4 L 22.4 23.6","M28.4 13.6 L 32.6 21.8","M38.4 12.2 L 42.2 20.4","M28.2 33.2 L 40.4 39.4 L 28.6 46.2 Z"] },
+  turin: { acc: "#66783a", soft: "#e9ecd6", blob: "M12 30 C 18 26, 30 30, 40 38 C 46 44, 30 48, 20 44 C 12 40, 8 34, 12 30 Z", d: ["M8.4 13.2 L 55.6 12 L 56.4 51.6 L 7.8 52.4 Z","M32 12.6 L 32.2 52","M32 26.4 C 37.8 26.2, 39.2 36.8, 32.2 38 C 25.6 38.6, 25.4 26.8, 32 26.4 Z","M14.6 22.4 L 19.4 27.2","M19.2 22.6 L 14.8 27","M44.6 40 C 47.4 39.8, 48 44, 45.2 44.6 C 42.6 45, 42 40.4, 44.6 40 Z","M18.4 31.6 C 24 38, 34 44.6, 41 42.6","M37.6 40.4 L 41.2 42.6 L 38.2 45.4"] },
+  "new-york": { acc: "#86611a", soft: "#f3ebdb", blob: "M20 40 C 26 34, 40 34, 44 40 C 46 48, 22 50, 20 40 Z", d: ["M18.2 22.4 C 18.6 14.6, 45.4 14, 45.8 22 L 47.6 51.8 C 47.8 56, 16.4 56.4, 16.2 52.2 Z","M26.2 16.2 C 26.4 8.4, 37.8 8.2, 38.2 16","M22.4 38.4 L 41.8 38 L 41.2 50.2 L 23.2 50.6 Z","M18.4 28.2 C 25.6 32.4, 38.4 32.2, 45.6 27.8","M31.8 30.6 L 32 35.4","M39.8 18.6 L 41.2 21.4 L 44.2 21.8 L 42 23.8 L 42.6 26.8 L 39.8 25.4 L 37.2 26.8 L 37.6 23.8 L 35.4 21.8 L 38.4 21.4 Z"] }
+};
+document.querySelectorAll("svg[data-icon]").forEach(function(svg){
+  var ic = ICONS[svg.dataset.icon];
+  svg.setAttribute("viewBox", "0 0 64 64");
+  var s = '<path d="' + ic.blob + '" fill="' + (svg.closest(".st") ? "#fcfaf5" : ic.soft) + '"/>';
+  ic.d.forEach(function(d){ s += '<path d="' + d + '" fill="none" stroke="' + ic.acc + '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'; });
+  svg.innerHTML = s;
+});
+</script>
+</body>
+</html>
